@@ -6,7 +6,7 @@ replicaCount: 1
 image:
   repository: srilakshmi888/go-web-app
   pullPolicy: IfNotPresent
-  tag: "v1"
+  tag: "47525431152"
 
 imagePullSecrets: []
 
