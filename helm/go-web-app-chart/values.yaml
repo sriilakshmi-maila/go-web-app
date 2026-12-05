@@ -20,7 +20,6 @@ podAnnotations: {}
 podLabels: {}
 
 podSecurityContext: {}
-
 securityContext: {}
 
 service:
@@ -56,14 +55,14 @@ resources: {}
 
 livenessProbe:
   httpGet:
-    path: /
+    path: /home
     port: http
   initialDelaySeconds: 10
   periodSeconds: 10
 
 readinessProbe:
   httpGet:
-    path: /
+    path: /home
     port: http
   initialDelaySeconds: 5
   periodSeconds: 5
@@ -80,3 +79,4 @@ volumeMounts: []
 nodeSelector: {}
 tolerations: []
 affinity: {}
+
