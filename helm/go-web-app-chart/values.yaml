@@ -1,5 +1,7 @@
 
-replicaCount: 2
+# Default values for go-web-app-chart.
+
+replicaCount: 1
 
 image:
   repository: srilakshmi888/go-web-app
@@ -7,6 +9,7 @@ image:
   tag: "v1"
 
 imagePullSecrets: []
+
 nameOverride: ""
 fullnameOverride: ""
 
@@ -28,13 +31,13 @@ service:
 
 ingress:
   enabled: true
-  className: ""
+  className: nginx
   annotations: {}
   hosts:
     - host: go-web-app.local
       paths:
         - path: /
-          pathType: ImplementationSpecific
+          pathType: Prefix
   tls: []
 
 httpRoute:
@@ -79,4 +82,3 @@ volumeMounts: []
 nodeSelector: {}
 tolerations: []
 affinity: {}
-
