@@ -1,6 +1,6 @@
 # Go Web Application
 
-This is a simple website written in Golang. It uses the `net/http` package to serve HTTP requests.
+This is a simple website written in Golang.
 
 ## Running the server
 
@@ -16,7 +16,12 @@ The server will start on port 8080. You can access it by navigating to `http://l
 
 ![Website](static/images/golang-website.png)
 
-# to check whether service is working or not i exposed service using nodeport mode by modifying the security group vth required external port.
+## Application Deployment and Access Verification
 
-
-# to access the application using ingress, i mapped the loadbalencer created by ingress controller IP to hostname(go-web-app.local) in the windows hostfile using powershell as administrator / using nslookup and sudo vim /etc/hosts .
+-- Exposed the Kubernetes application using a **NodePort Service** to verify application accessibility from outside the cluster.
+-- Updated the AWS EC2 security group's inbound rules to allow traffic through the required NodePort.
+-- Deployed and configured the **NGINX Ingress Controller** to route external traffic to the application.
+-- Retrieved the Ingress LoadBalancer address and mapped it to the custom hostname `go-web-app.local` in the Windows hosts file using PowerShell with Administrator privileges.
+-- Updated the Ubuntu `/etc/hosts` file to resolve `go-web-app.local` to the LoadBalancer address.
+-- Used `nslookup` and browser access to verify hostname resolution and application accessibility.
+-- Validated external access through both NodePort and Ingress routing.
