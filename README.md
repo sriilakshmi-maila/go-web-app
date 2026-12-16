@@ -110,5 +110,7 @@ Troubleshooting & Lessons Learned
 
 Real deployment issues resolved during this project (full details in troubleshooting):
 • ImagePullBackOff / InvalidImageName: Fixed missing image tag (:v1) in k8s/manifests/deployment.yaml and verified local/registry tags.
+
 • NodePort External Timeout: Identified that AWS EC2 Security Groups blocked inbound traffic on NodePort 30470; resolved by adding a Custom TCP inbound rule.
+
 • DNS Not Found for go-web-app.local: Resolved LoadBalancer IP addresses via nslookup and mapped the custom local domain in both Linux and Windows hosts files.
